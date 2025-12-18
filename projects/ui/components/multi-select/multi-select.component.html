@@ -1,0 +1,15 @@
+<div class="mui-multi-select-head" (click)="onHeadClick()" [attr.disabled]="disabled">
+  <div class="mui-multi-select-label" *ngIf="selectedOptions.length > 0">
+    <span *ngFor="let option of selectedOptions">{{option.label}}</span>
+  </div>
+  <div class="mui-multi-select-placeholder" *ngIf="selectedOptions.length === 0">{{placeholder}}</div>
+  <svg class="angle-down" muiIcon="caret-down" size="xs"></svg>
+</div>
+
+<div class="mui-multi-select-options" *ngIf="optionsOpen && optionCount > 0">
+  <ng-content></ng-content>
+</div>
+
+<div class="mui-multi-select-no-options" *ngIf="optionsOpen && optionCount === 0">
+  {{'MUI.MULTI_SELECT.NO_OPTIONS' | translate}}
+</div>

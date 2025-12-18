@@ -1,0 +1,56 @@
+@import '../../styles/util.sass'
+
+.mui-table
+  display: block
+  border: 1px solid $border-dark
+  color: $text-default
+  font-size: 13px
+
+  &-head
+    display: flex
+    background: $border-default
+
+  &-filter,
+  &-row
+    display: flex
+    background: $bg-white
+    border-top: 1px solid #dddddd
+
+    &:hover
+      background: #ebf2f8
+
+    &.active
+      background: #ebf2f8
+      border-left: 2px solid #3b88ce
+
+    &:nth-child(2n+2)
+      background: #f6f6f7
+
+  &-filter
+    height: 38px
+
+  // 单元格
+  &-head > div,
+  &-row > div,
+  &-filter > div,
+  // 过滤器
+  &-filter > .mui-table-filter-input,
+  &-filter > .mui-table-filter-select,
+  // 行头的checkbox
+  &-select-column
+    display: flex
+    align-items: center
+    width: 2rem
+    padding: 0.5rem
+
+  &-head,
+  &-row
+    .mui-table-select-column
+      justify-content: center
+      display: none
+
+  &-no-record-slogan
+    text-align: center
+    padding: 2rem 0
+    font-size: $font-sm
+    flex: 1

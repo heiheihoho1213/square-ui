@@ -1,0 +1,57 @@
+<h2>Tooltip</h2>
+
+<h3>Custom content</h3>
+<section>
+  <div [muiTooltip]="tooltipCustom">
+    custom content
+  </div>
+  <mui-tooltip #tooltipCustom>
+    <div class="tooltip-head">
+      head
+    </div>
+    <div class="tooltip-body">
+      body
+    </div>
+  </mui-tooltip>
+
+  <div [muiTooltip]="tooltipWidth" class="tooltip-container">
+    passing width
+  </div>
+  <mui-tooltip #tooltipWidth width="100">
+    long long long long long long long long long long long long long long long long long long
+  </mui-tooltip>
+</section>
+
+<h3>Direction</h3>
+<section class="directions">
+  <div class="top">
+    <div *ngFor="let dir of topPositions" class="block">
+      <div [muiTooltip]="tooltip">
+        {{ dir }}
+      </div>
+      <mui-tooltip #tooltip [direction]="dir" minWidth="80" maxWidth="250">
+        {{ dir }}
+      </mui-tooltip>
+    </div>    
+  </div>
+  <div class="middle">
+    <div *ngFor="let dir of middlePositions" class="block">
+      <div [muiTooltip]="tooltip">
+        {{ dir }}
+      </div>
+      <mui-tooltip #tooltip [direction]="dir">
+        {{ dir }}
+      </mui-tooltip>
+    </div>    
+  </div>
+  <div class="bottom">
+    <div *ngFor="let dir of bottomPositions" class="block">
+      <div [muiTooltip]="tooltip">
+        {{ dir }}
+      </div>
+      <mui-tooltip #tooltip [direction]="dir" width="200">
+        {{ dir }}
+      </mui-tooltip>
+    </div>    
+  </div>
+</section>

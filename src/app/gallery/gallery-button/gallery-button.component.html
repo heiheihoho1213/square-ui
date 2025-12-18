@@ -1,0 +1,30 @@
+<h2>Button</h2>
+
+<h3>Default</h3>
+<section>
+  <button [muiBtn]="color" *ngFor="let color of btnColors">{{color}}</button>
+</section>
+
+<h3>Outline</h3>
+<section>
+  <button [muiBtn]="color" *ngFor="let color of btnColors" outline>{{color}}</button>
+</section>
+
+<h3>Small button</h3>
+<section>
+  <button muiBtn="primary" size="sm" outline>small</button>
+  <button muiBtn="primary" size="xs" outline>xs</button>
+</section>
+
+<h3>Disabled</h3>
+<section>
+  <button [muiBtn]='color' *ngFor="let color of btnColors" disabled>{{color}}</button>
+</section>
+
+<h3>Icon</h3>
+<section>
+  <button muiBtn="default">
+    <svg muiIcon="add" size="sm" color="white"></svg>
+    icon button
+  </button>
+</section>

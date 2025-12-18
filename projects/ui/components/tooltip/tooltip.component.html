@@ -1,0 +1,18 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="false"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div class="mui-tooltip" [ngClass]="classMap">
+    <div class="mui-tooltip-content" [ngStyle]="contentStyle" #contentWrapper>
+      <ng-content></ng-content>
+    </div>
+    <div class="mui-tooltip-pointer">
+      <div class="mui-tooltip-pointer-inner"></div>
+    </div>
+  </div>
+</ng-template>

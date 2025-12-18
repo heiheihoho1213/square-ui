@@ -1,0 +1,31 @@
+.mui-dropdown
+  border: 1px solid $border-mute
+  border-radius: 2px
+  background-color: $bg-white
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175)
+  font-size: $font-md
+
+  &-trigger
+    cursor: pointer
+
+  &-item
+    display: block
+    padding: .5rem 1rem
+    cursor: pointer
+    transition: background-color .2s
+    font-size: $font-md
+
+    &:first-child
+      border-top-left-radius: .25rem
+      border-top-right-radius: .25rem
+
+    &:last-child
+      border-bottom-left-radius: .25rem
+      border-bottom-right-radius: .25rem
+
+    &:hover
+        color: #ec5353
+        background-color: $bg-white
+        cursor: pointer
+    a
+      text-decoration: none

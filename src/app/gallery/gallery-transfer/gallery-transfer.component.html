@@ -1,0 +1,37 @@
+<h3>Simple</h3>
+<section>
+  <mui-transfer
+    [items]="simpleItems"
+    (selectedChange)="selectedChange($event)"
+    fromLabel="from"
+    toLabel="to"
+  >
+  </mui-transfer>
+</section>
+
+<h3>Using Key input</h3>
+<section>
+  <mui-transfer
+    [style.height.px]="200"
+    [items]="objectItems"
+    [itemTemplate]="keyTemplate"
+    key="id"
+    (selectedChange)="selectedChange($event)"
+  >
+    <ng-template #keyTemplate let-item>
+      {{item.name}}
+    </ng-template>
+  </mui-transfer>
+</section>
+
+<h3>Using KeyFn input</h3>
+<section>
+  <mui-transfer
+    [style.height.px]="200"
+    [items]="objectItems2"
+    [itemTemplate]="keyTemplate"
+    [keyFn]="keyFn"
+    (selectedChange)="selectedChange($event)"
+  >
+  </mui-transfer>
+</section>

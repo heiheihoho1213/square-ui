@@ -1,0 +1,6 @@
+<label class="form-label" [ngStyle]="labelStyle" [title]="label">
+  <span *ngIf="required">*</span>{{label}}
+</label>
+<div class="mui-form-item-body" [ngStyle]="inputStyle">
+  <ng-content></ng-content>
+</div>

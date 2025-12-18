@@ -1,0 +1,19 @@
+<div class="mui-input-group">
+  <svg class="mui-input-addon" *ngIf="prefix" [muiIcon]="prefix" color="default"></svg>
+  <input
+    [type]="type"
+    placeholder="{{parsedPlaceholder}}"
+    [(ngModel)]="value"
+    [ngClass]="{invalid: (invalid | async)}"
+    [disabled]="disabled"
+    [autocomplete]="autocomplete"
+    (blur)="onBlur($event)"
+  >
+  <svg class="mui-input-addon" *ngIf="suffix" [muiIcon]="suffix" color="default"></svg>
+</div>
+<mui-form-error
+  *ngIf="model.touched && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</mui-form-error>

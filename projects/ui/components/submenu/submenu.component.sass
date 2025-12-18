@@ -1,0 +1,56 @@
+@import '../../styles/util.sass'
+
+@mixin submenu-animation($attribute)
+  transition: $attribute .2s ease-out
+
+\:host
+  width: 6.75rem
+  flex-shrink: 0
+  color: #fff
+  background-color: #9ba2aa
+  user-select: none
+  @include submenu-animation(width)
+  overflow-x: hidden
+
+  &.collapsed
+    width: 1.875rem
+
+    .submenu-head svg
+      transform: rotate(-180deg)
+
+    .submenu-item
+      span
+        display: none
+
+.submenu-head
+  @include flex-align(center, flex-end)
+  padding: 1rem .5rem
+  text-align: right
+  background-color: $mutegrey
+  cursor: pointer
+  transition: background-color .2s
+
+  &:hover
+    background-color: $brand-danger
+
+  svg
+    display: block
+    fill: #fff
+    @include submenu-animation(transform)
+
+.submenu-body
+
+  li
+    font-size: $font-sm
+
+  li a
+    @include flex-align(center, flex-start)
+    text-decoration: none
+    transition: background-color .2s
+
+    &:hover,
+    &.active
+      background-color: $text-dark
+
+    span
+      flex: none

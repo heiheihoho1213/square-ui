@@ -1,0 +1,180 @@
+<h2>Select</h2>
+
+<h3>Normal Select</h3>
+<section>
+  <mui-select
+    [(ngModel)]="select[0]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="placeholder"
+  >
+    <mui-select-option
+      *ngFor="let option of options[0]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{select[0]}}
+
+  <mui-select
+    [(ngModel)]="select[1]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+  >
+    <mui-select-option
+      *ngFor="let option of options[1]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{select[1]}}
+</section>
+
+<h3>Search Select</h3>
+<section>
+  <mui-select
+    [(ngModel)]="select[2]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+    searchEnabled
+  >
+    <mui-select-option
+      *ngFor="let option of options[2]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{select[2]}}
+
+  <mui-select
+    [(ngModel)]="select[3]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+    searchEnabled="wildcard"
+  >
+    <mui-select-option
+      *ngFor="let option of options[3]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{select[3]}}
+</section>
+
+
+<h3>Async options</h3>
+<section>
+  <mui-select
+    [(ngModel)]="asyncSelect"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+    searchEnabled
+  >
+    <mui-select-option
+      *ngFor="let option of asyncOptions"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{asyncSelect}}
+</section>
+
+<h3>No option</h3>
+<section>
+  <mui-select
+    [(ngModel)]="noOptionSelect"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+  >
+    <mui-select-option
+      *ngFor="let option of []"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{noOptionSelect}}
+
+  <mui-select
+    [(ngModel)]="noOptionSelect"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+    searchEnabled="wildcard"
+  >
+    <mui-select-option
+      *ngFor="let option of []"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{noOptionSelect}}
+</section>
+
+<h3>ngModel value no corresponding option</h3>
+<section>
+  <mui-select
+    [(ngModel)]="select[4]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="select"
+  >
+    <mui-select-option
+      *ngFor="let option of options[4]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+  {{select[4]}}
+</section>
+
+<h3>Disable</h3>
+<section>
+  <mui-select
+    [(ngModel)]="select[4]"
+    placeholder="select"
+    disabled
+  >
+    <mui-select-option
+      *ngFor="let option of options[4]"
+      [value]="option.value"
+      [label]="option.label"
+    >
+      {{option.label}}
+    </mui-select-option>
+  </mui-select>
+</section>
+
+<h3>Template</h3>
+<section>
+  <mui-select
+    [style.width.px]="120"
+    [(ngModel)]="select[0]"
+    (ngModelChange)="selectChange($event)"
+    placeholder="placeholder"
+    [template]="template"
+  >
+    <mui-select-option
+      *ngFor="let option of options[0]"
+      [value]="option.value"
+      [label]="option.label"
+      [template]="template"
+    >
+    </mui-select-option>
+  </mui-select>
+  <ng-template #template let-option>
+    {{option.value}}&nbsp;{{option.label}}
+  </ng-template>
+</section>

@@ -1,0 +1,35 @@
+<h2>Input</h2>
+
+<section>
+  <form muiForm labelFlex="1" inputFlex="4">
+    <mui-form-item label="Prefix Input">
+      <mui-input prefix="user"></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Suffix Input">
+      <mui-input suffix="check"></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Prefix & Suffix Input">
+      <mui-input prefix="user" suffix="star"></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Toggle Visible">
+      <mui-input type="password" muiToggleVisible></mui-input>
+    </mui-form-item>
+    <mui-form-item label="File Input">
+      <button muiBtn="primary" [(muiFileDialog)]="file">open file</button>
+      {{ file | json }}
+    </mui-form-item>
+    <mui-form-item label="Text Input">
+      <button muiBtn="primary" [(muiFileDialog)]="text" muiFileDialogType="text">open text</button>
+      {{ text }}
+    </mui-form-item>
+    <mui-form-item label="File Name">
+      <button muiBtn="primary" [(muiFileDialog)]="blank" muiFileDialogType="text" [(muiFileDialogName)]="fileName">show file name</button>
+      {{ fileName }}
+    </mui-form-item>
+  </form>
+</section>
+
+<h2>Search</h2>
+<section>
+  <mui-search></mui-search>
+</section>

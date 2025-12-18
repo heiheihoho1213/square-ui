@@ -1,0 +1,19 @@
+<h2>Progress</h2>
+
+Active progress
+<mui-progress [progress]="activeProgress" status="active"></mui-progress>
+
+Exception progress
+<mui-progress [progress]="50" status="exception"></mui-progress>
+
+Warning progress
+<mui-progress [progress]="50" status="warning"></mui-progress>
+
+Complete progress
+<mui-progress [progress]="100"></mui-progress>
+
+Unstarted progress
+<mui-progress [progress]="0"></mui-progress>
+
+Static progress (No animation, can be used as progress index)
+<mui-progress [progress]="50" status="static"></mui-progress>

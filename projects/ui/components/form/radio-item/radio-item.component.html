@@ -1,0 +1,13 @@
+<label class="input-radio">
+  <input
+    type="radio"
+    [ngModel]="radioGroup.value"
+    (ngModelChange)="radioGroup.updateValue(radioValue)"
+    [disabled]="radioGroup.disabled || disabled"
+    [value]="radioValue"
+    [name]="radioGroup.name"
+  >
+  <span>
+    <ng-content></ng-content>
+  </span>
+</label>

@@ -1,0 +1,16 @@
+@import '../../../styles/util.sass'
+
+\:host
+  display: inline-block
+  padding: .5rem .3rem
+  cursor: not-allowed
+  color: $mutegrey
+  font-size: 13px
+  user-select: none
+
+  &.active
+    color: $darkblue
+    cursor: pointer
+
+    &:active
+      transform: scaleY(0.9)

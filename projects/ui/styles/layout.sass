@@ -1,0 +1,93 @@
+$mui-layout-head-height: 3rem
+
+.mui-layout
+  display: flex
+  flex-direction: column
+  width: 100%
+  height: 100%
+  overflow: hidden
+
+  &-head
+    height: $mui-layout-head-height
+    flex-basis: $mui-layout-head-height
+    flex-shrink: 0
+
+  &-body
+    height: calc(100vh - 3rem)
+    display: flex
+
+  &-main
+    flex-grow: 1
+    overflow: auto
+
+    &-head
+      border-bottom: 1px solid $border-default
+      padding: 0.75rem 1rem
+      font-size: $font-lg
+      color: $text-dark
+      @include flex-align(center, space-between)
+
+    &-body
+      padding: 0.75rem 1rem
+      font-size: $font-md
+
+    &-pagination-footer
+      @include flex-align(center, flex-end)
+      padding: .5rem 0
+      border-top: 1px solid $border-default
+
+      .mui-pagination
+        justify-content: flex-end
+
+
+.mui-guide
+  width: 100%
+  display: flex
+  flex-direction: column
+  flex: 1
+  min-height: 1px
+
+  &-head
+    width: 100%
+    flex-shrink: 0
+    display: flex
+    justify-content: center
+    margin-top: 1rem
+
+  &-container
+    width: 100%
+    display: flex
+    flex-direction: column
+    flex: 1
+    overflow: auto
+
+  // body里面的内容宽度应小于等于$guide-container-width。x轴溢出只在屏幕宽度很窄是溢出
+  &-body
+    width: 100%
+    max-width: $guide-container-width
+    flex: 1
+    margin-left: auto
+    margin-right: auto
+    overflow: auto
+
+.mui-guide-modal
+  display: flex
+  flex-direction: column
+  height: 550px
+  padding-top: 1rem
+
+  > .mui-tab
+    flex: 1
+
+    > .mui-tab-head .mui-tab-item
+      width: 12rem
+      text-align: left
+
+    > .mui-tab-body
+      > *
+        height: 100%
+        padding: 1rem 0
+
+  .mui-guide-modal-foot
+    display: flex
+    justify-content: space-between

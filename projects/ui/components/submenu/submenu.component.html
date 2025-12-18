@@ -1,0 +1,11 @@
+<div class="submenu-head" (click)="toggle()">
+  <svg muiIcon="angle-left"></svg>
+</div>
+<ul class="submenu-body">
+  <li *ngFor="let item of _items" class="submenu-item">
+    <a [routerLink]="item.url" routerLinkActive="active">
+      <img [muiImg]="item.imgSrc">
+      <span>{{item.title}}</span>
+    </a>
+  </li>
+</ul>

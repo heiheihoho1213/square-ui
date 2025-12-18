@@ -1,0 +1,58 @@
+.mui-icon
+  width: 1rem
+  height: 1rem
+
+@mixin mui-icon-mixin($type, $color)
+  .mui-icon-#{$type}
+    fill: $color
+
+@include mui-icon-mixin(success, $brand-success)
+@include mui-icon-mixin(danger, $brand-danger)
+@include mui-icon-mixin(warning, $brand-warning)
+@include mui-icon-mixin(primary, $brand-primary)
+@include mui-icon-mixin(default, $brand-default)
+@include mui-icon-mixin(white, white)
+@include mui-icon-mixin(grey, $dimgrey)
+
+.mui-icon-status
+  width: 12px
+  height: 12px
+  border-radius: 6px
+  background: #ccc
+  color: $text-default
+  display: flex
+  margin-left: 6px
+
+.mui-icon-status-running
+  background: #43b12d
+
+.mui-icon-status-danger
+  background: #ee6866
+
+.mui-icon-status-warning
+  background: #efba38
+
+.mui-icon-status-stopped
+  background: #b4bbc2
+
+.mui-icon-status-created
+  background: transparent
+  border: 2px solid #b4bbc2
+
+.mui-icon-status-progress
+  background: transparent
+  border: 2px dotted #b4bbc2
+
+.mui-icon-status-expire
+  background: transparent
+  border: 2px solid #b4bbc2
+
+  &::before
+    content: ''
+    width: 6px
+    height: 12px
+    background: #b4bbc2
+    border-radius: 6px 0 0 6px
+    position: relative
+    top: -2px
+    left: -2px

@@ -1,0 +1,20 @@
+<div class="head">
+  <h1>GALLERY</h1>
+  <div>
+    current:
+    {{ translate.lang }}
+    <button *ngFor="let lang of langs" (click)="changeLang(lang)">{{ lang }}</button>
+  </div>
+</div>
+
+<div class="container">
+  <ul class="nav">
+    <li *ngFor="let nav of navs">
+      <a [routerLink]="[nav]" routerLinkActive="active">
+        {{nav | uppercase}}
+      </a>
+    </li>
+  </ul>
+
+  <router-outlet></router-outlet>
+</div>

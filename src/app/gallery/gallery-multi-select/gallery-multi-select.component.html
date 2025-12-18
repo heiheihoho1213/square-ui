@@ -1,0 +1,61 @@
+<h3>Simple</h3>
+<section>
+  <mui-multi-select placeholder="multi select" [(ngModel)]="seletedItems">
+    <mui-deselect></mui-deselect>
+    <mui-multi-select-item *ngFor="let option of options" [value]="option.name" [label]="option.label">
+      {{option.label}}
+    </mui-multi-select-item>
+  </mui-multi-select>
+
+  selected value groups:
+  <span class="values">
+      {{seletedItems.join(", ")}}
+  </span>
+</section>
+
+<h3>no options example</h3>
+<section>
+  <mui-multi-select placeholder="multi select placeholder">
+      <mui-multi-select-item *ngFor="let option of noOptions" [value]="option.name" [label]="option.label">
+      {{option.label}}
+    </mui-multi-select-item>
+  </mui-multi-select>
+</section>
+
+<h3>disabled example</h3>
+<section>
+  <mui-multi-select placeholder="multi select placeholder" disabled="true">
+    <mui-multi-select-item *ngFor="let option of options" [value]="option.name" [label]="option.label">
+      {{option.label}}
+    </mui-multi-select-item>
+  </mui-multi-select>
+</section>
+
+<h3>Group</h3>
+<section>
+  <mui-multi-select placeholder="multi select" [(ngModel)]="seletedGroupItems">
+    <mui-deselect></mui-deselect>
+    <mui-multi-select-group label="groupA">
+      <mui-multi-select-item
+        *ngFor="let option of groupOptions[0]"
+        [value]="option.name"
+        [label]="option.label"
+      >
+        {{option.label}}
+      </mui-multi-select-item>
+    </mui-multi-select-group>
+    <mui-multi-select-group label="groupB">
+      <mui-multi-select-item
+        *ngFor="let option of groupOptions[1]"
+        [value]="option.name"
+        [label]="option.label"
+      >
+        {{option.label}}
+      </mui-multi-select-item>
+    </mui-multi-select-group>
+  </mui-multi-select>
+  selected value groups:
+  <span class="values">
+      {{seletedGroupItems.join(", ")}}
+  </span>
+</section>

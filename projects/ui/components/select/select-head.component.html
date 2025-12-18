@@ -1,0 +1,29 @@
+<ng-container [ngSwitch]="show">
+  <div
+    class="mui-select-label"
+    *ngSwitchCase="'label'"
+    [title]="label"
+  >
+    <ng-container *ngIf="template">
+      <ng-container *ngTemplateOutlet="template; context: context"></ng-container>
+    </ng-container>
+    <ng-container *ngIf="!template">
+      {{label}}
+    </ng-container>
+  </div>
+  <div
+    class="mui-select-placeholder"
+    *ngSwitchCase="'placeholder'"
+  >
+    {{placeholder}}
+  </div>
+  <input
+    #search
+    class="mui-select-search"
+    *ngSwitchCase="'search'"
+    [(ngModel)]="searchVal"
+    (ngModelChange)="searchChange()"
+    (keydown)="keydown($event)"
+  >
+</ng-container>
+<svg class="angle-down" color="default" muiIcon="caret-down" size="xs"></svg>

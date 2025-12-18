@@ -1,0 +1,127 @@
+// normal input
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"]
+  @include input-radius-box()
+  height: $input-height
+
+select
+  @include input-radius-box(false)
+  height: $input-height
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+select
+  &:focus
+    @include input-focus()
+
+
+textarea
+  @include input-radius-box()
+  resize: none
+
+// 取消浏览器数字输入框按钮
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button
+  -webkit-appearance: none
+  margin: 0
+input[type=number]
+  -moz-appearance: textfield
+
+// special input
+.input-checkbox,
+.input-radio
+  height: $input-height
+  display: inline-flex
+  align-items: center
+  font-size: $font-md
+
+  input[type="radio"],
+  input[type="checkbox"]
+    margin-right: 4px
+
+    &:disabled + *
+      color: $input-disabled-color
+      cursor: not-allowed
+
+.input-checkbox,
+  input[type="checkbox"]
+    margin-top: 1px
+
+.input-message-error
+  color: red
+
+.mui-form-item
+  display: flex
+  margin-bottom: $input-base-size
+  font-size: $input-base-size
+
+  &.vertical
+    flex-direction: column
+
+    > label
+      padding-top: 0
+
+    > .mui-form-item-body
+      margin-top: .5rem
+
+  > label
+    flex: 0 1 auto
+    padding-top: 9px  // (32px - 14px) / 2
+    @include text-ellipsis()
+
+    span
+      color: $brand-danger
+
+  &-body
+    flex: 1
+
+.mui-input-group
+  display: flex
+  position: relative
+
+  input
+    flex-grow: 1
+
+    &:not(:first-child)
+      padding-left: 2rem
+
+    &:not(:last-child)
+      padding-right: 2rem
+
+  .mui-icon
+    position: absolute
+    top: 50%
+    transform: translateY(-50%)
+
+    &:first-child
+      left: .5rem
+
+    &:last-child
+      right: .5rem
+
+.mui-input
+  display: inline-block
+
+.mui-textarea
+  display: inline-block
+
+  textarea
+    width: 100%
+
+
+input, textarea, select
+  &::placeholder
+    color: $input-placeholder-color
+    opacity: 1
+
+  // ie10, 11
+  &:-ms-input-placeholder
+    color: $input-placeholder-color
+
+  // edge
+  &::-ms-input-placeholder
+    color: $input-placeholder-color

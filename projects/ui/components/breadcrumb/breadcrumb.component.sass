@@ -1,0 +1,31 @@
+@import '../../styles/util.sass'
+
+\:host
+  display: block
+  margin-bottom: 0.75rem
+
+svg
+  margin-right: 2px
+
+a
+  font-size: $font-md
+  color: $darkblue
+  text-decoration: none
+  cursor: pointer
+
+img
+  vertical-align: text-top
+
+span
+  display: inline-block
+  font-size: $font-md
+  color: $text-mute
+
+div.crumb
+  display: inline-block
+
+  &:not(:first-of-type):before
+    display: inline-block
+    margin: 0 4px
+    font-size: $font-md
+    content: '>'

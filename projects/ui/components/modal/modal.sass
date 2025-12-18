@@ -1,0 +1,87 @@
+@keyframes modalAppear
+  from
+    opacity: 0
+
+  to
+    opacity: 1
+
+.mui-modal
+  position: fixed
+  top: 0
+  left: 0
+  width: 100%
+  height: 100%
+  z-index: 1000
+  overflow: auto
+
+  &-backdrop
+    position: fixed
+    width: 100%
+    height: 100%
+    background-color: transparentize(black, .8)
+    animation: modalAppear .3s
+
+  &-container
+    position: absolute
+    top: 4rem
+    left: 50%
+    transform: translateX(-50%)
+    padding: 0.75rem 1.25rem 1.5rem 1.25rem
+    background-color: $bg-white
+    animation: modalAppear .5s
+    color: $text-default
+    background-clip: padding-box
+    border: 3px solid rgba(64, 72, 83, 0.2)
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5)
+
+    &[size="sm"]
+      width: 24rem
+      min-height: 10rem
+
+    &[size="md"]
+      width: 32rem
+      min-height: 10rem
+
+    &[size="lg"]
+      width: 48rem
+      min-height: 10rem
+
+    &[size="xl"]
+      width: 60rem
+      min-height: 10rem
+
+    &[size="xxl"]
+      width: 68rem
+      min-height: 10rem
+
+  &-title
+    border-bottom: 2px solid $border-dark
+    margin-bottom: .5rem
+    padding: .25rem 0
+    color: $text-dark
+    @include text-ellipsis
+    font-weight: bold
+
+  &-close
+    position: absolute
+    right: 1rem
+    top: .25rem
+    padding: .5rem
+    cursor: pointer
+    transition: color .2s
+    font-weight: bold
+    font-size: 1.5rem
+    color: $mutegrey
+
+    &:hover
+      color: $brand-danger
+
+  &-foot
+    display: flex
+    justify-content: flex-end
+    margin-top: 1rem
+
+    font-size: $font-md
+
+    button:not(:last-child)
+      margin-right: 1rem

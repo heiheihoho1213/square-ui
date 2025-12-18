@@ -1,0 +1,19 @@
+@import '../../../styles/util.sass'
+
+.head
+  display: flex
+  align-items: center
+  height: 2rem
+  padding: 0 0.3rem
+  cursor: pointer
+
+  > svg
+    margin: 0 .3rem
+    color: $text-dark
+    transition: .3s
+
+    &.open
+      transform: rotate(90deg)
+
+.body
+  padding-left: 2rem

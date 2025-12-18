@@ -1,0 +1,13 @@
+<div class="mui-tab-head">
+  <div
+    class="mui-tab-item"
+    *ngFor="let pane of panes; let i = index"
+    [class.active]="i === selectedIndex"
+    (click)="changeSelectedIndex(i)"
+  >
+    {{pane.muiTabPane}}
+  </div>
+</div>
+<div class="mui-tab-body">
+  <ng-content></ng-content>
+</div>

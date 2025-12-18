@@ -1,0 +1,14 @@
+<div class="head" (click)="toggle()">
+  <input
+    type="checkbox"
+    class="input-checkbox"
+    [ngModel]="isSelected"
+    (click)="stopPropagation($event)"
+    (ngModelChange)="select($event)"
+  >
+  <svg muiIcon="play" [class.open]="open" color="default" size="sm"></svg>
+  {{label}}
+</div>
+<div *ngIf="open" class="body">
+  <ng-content></ng-content>
+</div>

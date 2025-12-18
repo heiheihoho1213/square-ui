@@ -1,0 +1,25 @@
+<mui-select-head
+  [label]="label"
+  [placeholder]="placeholder"
+  [optionsOpen]="visible"
+  [searchEnabled]="searchEnabled"
+  [template]="template"
+></mui-select-head>
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="mui-select-backdrop"
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  (backdropClick)="backdropClick($event)"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div class="mui-select-options" *ngIf="optionCount" [style.width.px]="hostWidth">
+    <ng-content></ng-content>
+  </div>
+  <div class="mui-select-no-options" *ngIf="!optionCount && searchEnabled !== 'wildcard'" [style.width.px]="hostWidth">
+    <div class="mui-select-option">{{'MUI.SELECT.NO_OPTIONS' | translate}}</div>
+  </div>
+</ng-template>

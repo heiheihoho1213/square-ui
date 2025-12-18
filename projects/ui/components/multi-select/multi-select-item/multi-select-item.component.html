@@ -1,0 +1,9 @@
+<label class="input-checkbox">
+  <input
+    type="checkbox"
+    [ngModel]="option.isSelected"
+    (click)="$event.stopPropagation()"
+    (ngModelChange)="clickHandler()"
+  >
+  <span><ng-content></ng-content></span>
+</label>

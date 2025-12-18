@@ -1,0 +1,11 @@
+<h2>Icon</h2>
+<section>
+  <div class="icon" *ngFor="let icon of icons">
+    <svg [muiIcon]="icon" size="lg"></svg>
+    <div class="icon-name" [title]="icon">{{icon}}</div>
+  </div>
+  <div class="icon">
+    <svg muiRotate muiIcon="loading" size="lg"></svg>
+    <div class="icon-name" title="loading">loading</div>
+  </div>
+</section>

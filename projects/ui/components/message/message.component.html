@@ -1,0 +1,10 @@
+<div
+  class="mui-message-notice"
+  [@enterLeave]="message.state"
+  (mouseenter)="onEnter()"
+  (mouseleave)="onLeave()"
+>
+  <div class="mui-message-notice-content" [ngClass]="'mui-message-' + message.type">
+    <span>{{message.content}}</span>
+  </div>
+</div>

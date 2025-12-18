@@ -1,0 +1,7 @@
+<div class="mui-modal-container" [attr.size]="size">
+  <div class="mui-modal-title" *ngIf="title">
+    {{title | translate}}
+  </div>
+  <div (click)="close()" class="mui-modal-close" *ngIf="closable">&times;</div>
+  <ng-template #modalBody></ng-template>
+</div>

@@ -1,0 +1,43 @@
+image: 172.16.1.99/frontend/manager-ui/build/manager-ui-ci-8
+before_script:
+  - echo "Namespace" $CI_PROJECT_NAMESPACE
+  - echo "Project" $CI_PROJECT_NAME
+
+stages:
+  - test
+  - publish
+
+build-aot:
+  stage: test
+  script:
+    - chmod +x buildprod.sh
+    - ./buildprod.sh
+  only:
+    - merge_requests
+  tags:
+    - k8s
+
+unit-test:
+  stage: test
+  script:
+    - echo "unit-test"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/node_modules
+    - npm run test:single
+  only:
+    - merge_requests
+  tags:
+    - k8s
+
+publish:
+  stage: publish
+  script:
+    - echo "publish lib"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/node_modules
+    - npm run build:lib
+    - npm run publish:lib
+  only:
+    - tags
+  tags:
+    - k8s

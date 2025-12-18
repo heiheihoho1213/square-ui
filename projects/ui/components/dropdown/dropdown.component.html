@@ -1,0 +1,21 @@
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="mui-dropdown-backdrop"
+  [cdkConnectedOverlayOrigin]="overlayOrigin"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  (backdropClick)="hide()"
+  (detach)="hide()"
+  (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayOpen]="visible | async"
+>
+  <div
+    class="mui-dropdown"
+    [ngClass]="classMap"
+    class="{{customClass}}"
+    [style.width.rem]="width"
+    (click)="clickDropdown($event)"
+  >
+    <ng-content></ng-content>
+  </div>
+</ng-template>

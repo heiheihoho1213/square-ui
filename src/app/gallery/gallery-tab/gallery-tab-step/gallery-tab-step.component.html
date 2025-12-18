@@ -1,0 +1,11 @@
+<mui-tab [(selectedIndex)]="tabIndex" type="line" disableSelect>
+  <div class="content">
+    <div *muiTabPane="'hello'">hello content</div>
+    <div *muiTabPane="'world'">world content</div>
+    <div *muiTabPane="'test'">test content</div>
+  </div>
+  <div class="mui-guide-footer-content">
+    <button muiBtn="primary" (click)="prevStep()">prev</button>
+    <button muiBtn="primary" (click)="nextStep()">next</button>
+  </div>
+</mui-tab>

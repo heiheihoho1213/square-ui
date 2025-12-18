@@ -1,0 +1,28 @@
+<select name="select" [(ngModel)]="pageSize" (ngModelChange)="pageSizeChange()">
+  <option *ngFor="let size of sizes" [value]="size">{{size}}</option>
+</select>
+<div class="page-nodes">
+  <div *ngFor="let page of pages">
+    <div *ngIf="!isOmit(page)" class="page-node" [class.active]="currentPage === page" (click)="goPage(page)">
+      {{ page }}
+    </div>
+    <div *ngIf="isOmit(page)" class="page-omit">
+      <strong></strong><strong></strong><strong></strong>
+    </div>
+  </div>
+</div>
+<div>
+  {{ 'MUI.PAGINATION.GO_TO' | translate }}
+</div>
+<input type="number" [(ngModel)]="searchPage" (keyup.enter)="goPage(searchPage)">
+<div>
+  {{ 'MUI.PAGINATION.GO_TO_PAGE' | translate }}
+</div>
+<div class="mui-btn-group">
+  <button muiBtn="default" outline (click)="prev()" [disabled]="currentPage <= 1">
+    <svg muiIcon="angle-left" color="default" size="sm"></svg>
+  </button>
+  <button muiBtn="default" outline (click)="next()" [disabled]="currentPage >= totalPage">
+    <svg muiIcon="angle-right" color="default" size="sm"></svg>
+  </button>
+</div>

@@ -1,0 +1,58 @@
+<div class="mui-transfer-from">
+  <div class="mui-transfer-head">
+    <label>
+      <input
+        type="checkbox"
+        class="input-checkbox"
+        [ngModel]="allFreeItemsChecked"
+        (ngModelChange)="checkAll($event, freeItems)"
+      >
+      {{'MUI.TRANSFER.SELECT_ALL' | translate}}
+    </label>
+    <span>{{fromLabel}}</span>
+  </div>
+  <div class="mui-transfer-content">
+    <label *ngFor="let item of freeItems">
+      <input type="checkbox" class="input-checkbox" [(ngModel)]="item.checked">
+      <ng-container *ngIf="itemTemplate">
+        <ng-container *ngTemplateOutlet="itemTemplate; context: getContext(item)"></ng-container>
+      </ng-container>
+      <ng-container *ngIf="!itemTemplate">
+        {{item.value}}
+      </ng-container>
+    </label>
+  </div>
+</div>
+<div class="mui-transfer-middle">
+  <button muiBtn="primary" (click)="add()" [disabled]="this.checkedFreeItems.length === 0">
+    <svg muiIcon="angle-right" color="white" size="sm"></svg>
+  </button>
+  <button muiBtn="primary" (click)="remove()" [disabled]="this.checkedSelectedItems.length === 0">
+    <svg muiIcon="angle-left" color="white" size="sm"></svg>
+  </button>
+</div>
+<div class="mui-transfer-to">
+  <div class="mui-transfer-head">
+    <label>
+      <input
+        type="checkbox"
+        class="input-checkbox"
+        [ngModel]="allSelectedItemsChecked"
+        (ngModelChange)="checkAll($event, selectedItems)"
+      >
+      {{'MUI.TRANSFER.SELECT_ALL' | translate}}
+    </label>
+    <span>{{toLabel}}</span>
+  </div>
+  <div class="mui-transfer-content">
+    <label *ngFor="let item of selectedItems">
+      <input type="checkbox" class="input-checkbox" [(ngModel)]="item.checked">
+      <ng-container *ngIf="itemTemplate">
+        <ng-container *ngTemplateOutlet="itemTemplate; context: getContext(item)"></ng-container>
+      </ng-container>
+      <ng-container *ngIf="!itemTemplate">
+        {{item.value}}
+      </ng-container>
+    </label>
+  </div>
+</div>

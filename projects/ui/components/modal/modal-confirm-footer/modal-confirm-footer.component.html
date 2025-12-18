@@ -1,0 +1,4 @@
+<div class="foot">
+  <button muiBtn="default" (click)="modalRef.cancel()">{{'MUI.COMMON.CANCEL' | translate}}</button>
+  <button muiBtn [color]="confirmType" (click)="modalRef.confirm()" [disabled]="disabled">{{ confirmContent | translate}}</button>
+</div>

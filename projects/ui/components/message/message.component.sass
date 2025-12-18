@@ -1,0 +1,38 @@
+@import '../../styles/util.sass'
+
+.mui-message
+
+  &-notice
+    padding: 8px
+    text-align: center
+
+    &:first-child
+      margin-top: -8px
+
+  &-notice-content
+    padding: 8px 16px
+    border-radius: 0.25rem
+    background: #FFF
+    box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,.2)
+    display: inline-block
+    pointer-events: all
+    font-size: $font-md
+    color: #fff
+
+    svg
+      vertical-align: text-top
+
+  &-success
+    background-color: $brand-success
+
+  &-error
+    background-color: $brand-danger
+
+  &-warning
+    background-color: $brand-warning
+
+  &-info
+    background-color: $brand-primary
+
+  &-loading
+    background-color: $brand-default

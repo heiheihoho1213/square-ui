@@ -1,0 +1,5 @@
+<div class="message">{{message}}</div>
+<div class="mui-modal-foot">
+  <button muiBtn="default" (click)="cancel()">{{'MUI.COMMON.CANCEL' | translate}}</button>
+  <button [muiBtn]="confirmType" (click)="confirm()">{{ confirmContent | translate}}</button>
+</div>

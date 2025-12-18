@@ -1,0 +1,29 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OverlayModule } from '@angular/cdk/overlay';
+
+import { DropdownComponent } from './dropdown.component';
+import { DropdownTriggerDirective } from './dropdown-trigger.directive';
+import { DropdownItemComponent } from './dropdown-item.component';
+
+export * from './dropdown.component';
+export * from './dropdown-trigger.directive';
+export * from './dropdown-item.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    OverlayModule,
+  ],
+  declarations: [
+    DropdownComponent,
+    DropdownTriggerDirective,
+    DropdownItemComponent,
+  ],
+  exports: [
+    DropdownComponent,
+    DropdownTriggerDirective,
+    DropdownItemComponent,
+  ],
+})
+export class DropdownModule { }

@@ -1,0 +1,35 @@
+<h2>Dropdown</h2>
+
+<h3>Direction</h3>
+<div>click without hiding</div> 
+<section>
+  <div *ngFor="let dir of directions" class="dropdown-container">
+    <div [muiDropdownTrigger]="dropdown">
+      {{ dir }}
+    </div>
+    <mui-dropdown #dropdown [direction]="dir" [clickHide]="false">
+      <mui-dropdown-item>
+        <a>item1</a>
+      </mui-dropdown-item>
+      <mui-dropdown-item>
+        <a>item2</a>
+      </mui-dropdown-item>
+    </mui-dropdown>
+  </div>
+</section>
+
+<h3>Size</h3>
+<div>click and hide</div>  
+<section>
+  <div *ngFor="let size of sizes" class="dropdown-container">
+    <div [muiDropdownTrigger]="dropdown"  (muiDropdownVisible)="onDropdownVisibleChange($event)">
+      {{ size }}
+    </div>
+    <mui-dropdown #dropdown [size]="size">
+      <mui-dropdown-item>
+        {{ size }}
+      </mui-dropdown-item>
+    </mui-dropdown>
+  </div>
+  {{ visible }}
+</section>

@@ -1,0 +1,13 @@
+<h3>tabs' default index is 1</h3>
+<section>
+  <mui-tab [(selectedIndex)]="selectedIndex1">
+    <div *muiTabPane="'hello'">hello content</div>
+    <div *muiTabPane="'world'">world content</div>
+    <div *muiTabPane="'test'">test content</div>
+  </mui-tab>
+</section>
+
+<h3>tab progress</h3>
+<section>
+  <button muiBtn color="primary" (click)="openTabProgress()">open tab progress</button>
+</section>

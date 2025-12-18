@@ -1,0 +1,130 @@
+$bg-color: white
+$border-color: rgba(0,0,0,.2)
+$triangle-width: 14px
+$triangle-height: 8px
+
+@mixin triangle($direction, $color, $width, $height)
+  border-#{$direction}: $height solid $color
+
+  @if $direction == "topRight" or $direction == "topLeft"
+    border-top: $height solid $color
+
+  @if $direction == "bottomRight" or $direction == "bottomLeft"
+    border-bottom: $height solid $color
+
+  @if $direction == "top" or $direction == "bottom" or $direction == "topRight" or $direction == "topLeft" or $direction == "bottomLeft" or $direction == "bottomRight"
+    border-left: $width/2 solid transparent
+    border-right: $width/2 solid transparent
+  @else
+    border-top: $width/2 solid transparent
+    border-bottom: $width/2 solid transparent
+
+@mixin absolute-align($position, $y: 0, $x: 50%)
+  @include setPosition($position, $y)
+  @if $position == top or $position == bottom
+    left: $x
+    transform: translate(-50%, 0)
+
+  @else if $position == "topRight" or $position == "bottomRight"
+    left: 12%
+    transform: translate(-50%, 0)
+
+  @else if $position == "topLeft" or $position == "bottomLeft"
+    left: 88%
+    transform: translate(-50%, 0)
+
+  @else
+    top: $x
+    transform: translate(0, -50%)
+
+@mixin setMargin($position, $height)
+  @if $position == "topRight" or $position == "topLeft" or $position == "top"
+    margin-top: $height
+
+  @if $position == "bottomRight" or $position == "bottomLeft" or $position == "bottom"
+    margin-bottom: $height
+
+  @if $position == "left"
+    margin-left: $height
+
+  @if $position == "right"
+    margin-right: $height
+
+@mixin setPosition($position, $value) 
+  @if $position == "topRight" or $position == "topLeft" or $position == "top"
+    top: $value
+
+  @if $position == "bottomRight" or $position == "bottomLeft" or $position == "bottom"
+    bottom: $value
+
+  @if $position == "left"
+    left: $value
+
+  @if $position == "right"
+    right: $value
+
+@mixin tooltip-mixin($direction)
+  $opposite: nth((top, right, bottom, left, topRight, topLeft, bottomRight, bottomLeft ), index((bottom, left, top, right, bottomLeft, bottomRight, topLeft, topRight ), $direction))
+
+  .mui-tooltip-content
+    @include setMargin($opposite, $triangle-height)
+
+  .mui-tooltip-pointer
+    @include absolute-align($opposite)
+    @include triangle($direction, $border-color, $triangle-width, $triangle-height)
+
+    .mui-tooltip-pointer-inner
+      @include absolute-align($opposite, 0, 0)
+      @include setMargin($opposite, 1px)
+      @include triangle($direction, white, $triangle-width, $triangle-height)
+
+.mui-tooltip
+  min-width: 3rem
+  opacity: 0.9
+  font-size: $font-md
+  animation: fadein 0.5s
+
+  &-content
+    padding: 5px
+    background: $bg-color
+    border: 1px solid $border-color
+    box-shadow: 0 5px 10px $border-color
+    text-align: center
+
+  &-pointer
+    position: absolute
+
+    &-inner
+      position: absolute
+
+  &-top
+    @include tooltip-mixin(top)
+
+  &-right
+    @include tooltip-mixin(right)
+
+  &-bottom
+    @include tooltip-mixin(bottom)
+
+  &-left
+    @include tooltip-mixin(left)
+
+  &-topLeft
+    @include tooltip-mixin(topLeft)
+
+  &-topRight
+    @include tooltip-mixin(topRight)
+
+  &-bottomLeft
+    @include tooltip-mixin(bottomLeft)
+
+  &-bottomRight
+    @include tooltip-mixin(bottomRight)
+
+@keyframes fadein
+  0%
+    opacity: 0
+
+  100%
+    opacity: 0.9
+

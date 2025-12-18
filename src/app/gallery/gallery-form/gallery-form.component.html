@@ -1,0 +1,170 @@
+<h3>Form</h3>
+<section>
+  <form #form="ngForm" muiForm labelFlex="1" inputFlex="4">
+    <mui-form-item label="Account">
+      <mui-input name="username" ngModel required [disabled]="formDisabled"></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Password">
+      <mui-input name="password" type="password" ngModel required [disabled]="formDisabled"></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Hobby">
+      <mui-checkbox-group
+        name="hobby"
+        ngModel
+        required
+        [disabled]="formDisabled"
+      >
+        <mui-checkbox-item value="read">Read</mui-checkbox-item>
+        <mui-checkbox-item value="code">Code</mui-checkbox-item>
+        <mui-checkbox-item value="disabled" disabled>Disabled</mui-checkbox-item>
+      </mui-checkbox-group>
+    </mui-form-item>
+    <mui-form-item label="Education">
+      <select
+        name="education"
+        ngModel
+        required
+        [disabled]="formDisabled"
+      >
+        <option *ngFor="let option of ['bachelor', 'master', 'phd']" [value]="option">{{option}}</option>
+      </select>
+    </mui-form-item>
+    <mui-form-item label="Colors">
+      <mui-multi-select name="color" ngModel required [disabled]="formDisabled">
+        <mui-multi-select-item value="#000000" label="black">black</mui-multi-select-item>
+        <mui-multi-select-item value="#ffffff" label="white">white</mui-multi-select-item>
+        <mui-multi-select-item value="#FF0000" label="red">red</mui-multi-select-item>
+        <mui-multi-select-item value="#FF6347" label="tomato">tomato</mui-multi-select-item>
+      </mui-multi-select>
+    </mui-form-item>
+    <mui-form-item label="Sex">
+      <mui-radio-group
+        name="sex"
+        ngModel
+        required
+        [disabled]="formDisabled"
+      >
+        <mui-radio-item value="male">Male</mui-radio-item>
+        <mui-radio-item value="female">Female</mui-radio-item>
+        <mui-radio-item value="disabled" disabled>Disabled</mui-radio-item>
+      </mui-radio-group>
+    </mui-form-item>
+    <mui-form-item label="Description">
+      <mui-textarea
+        name="description"
+        ngModel
+        required
+        [disabled]="formDisabled"
+      ></mui-textarea>
+    </mui-form-item>
+    <mui-form-item label="">
+      <mui-checkbox
+        name="agree"
+        ngModel
+        muiCompel
+        [disabled]="formDisabled"
+      >
+        Agree
+      </mui-checkbox>
+    </mui-form-item>
+    <mui-form-item>
+      <button muiBtn="primary" [disabled]="form.invalid">Confirm</button>
+      <button muiBtn="primary" type="button" (click)="toggleFormDisable()">Toggle Disable</button>
+    </mui-form-item>
+  </form>
+</section>
+
+<h2>Reactive Form</h2>
+<section>
+  <form [formGroup]="userForm" muiForm labelFlex="1" inputFlex="4">
+    <mui-form-item label="Name">
+      <mui-input
+        name="name"
+        [formControl]="userForm.controls['name']"
+        required
+      ></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Email">
+      <mui-input
+        name="email"
+        email
+        [formControl]="userForm.controls['email']"
+        required
+      ></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Age">
+      <mui-input
+        name="age"
+        [muiMinValue]="0"
+        [muiMaxValue]="150"
+        type="number"
+        [formControl]="userForm.controls['age']"
+        required
+      ></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Hobbies">
+      <mui-checkbox-group
+        [formControl]="userForm.controls['hobbies']"
+        required
+      >
+        <mui-checkbox-item value="read">Read</mui-checkbox-item>
+        <mui-checkbox-item value="code">Code</mui-checkbox-item>
+      </mui-checkbox-group>
+    </mui-form-item>
+    <mui-form-item label="Sex">
+      <mui-radio-group
+        name="sex2"
+        [formControl]="userForm.controls['sex']"
+        required
+      >
+        <mui-radio-item value="male">Male</mui-radio-item>
+        <mui-radio-item value="female">Female</mui-radio-item>
+      </mui-radio-group>
+    </mui-form-item>
+    <mui-form-item label="Education">
+      <select
+        [formControl]="userForm.controls['education']"
+        required
+      >
+        <option *ngFor="let option of ['bachelor', 'master', 'phd']" [value]="option">{{option}}</option>
+      </select>
+    </mui-form-item>
+    <mui-form-item label="Colors">
+      <mui-multi-select name="color" [formControl]="userForm.controls['colors']" required>
+        <mui-multi-select-item value="#000000" label="black">black</mui-multi-select-item>
+        <mui-multi-select-item value="#ffffff" label="white">white</mui-multi-select-item>
+        <mui-multi-select-item value="#FF0000" label="red">red</mui-multi-select-item>
+        <mui-multi-select-item value="#FF6347" label="tomato">tomato</mui-multi-select-item>
+      </mui-multi-select>
+    </mui-form-item>
+    <mui-form-item label="Password">
+      <mui-input type="password" [formControl]="userForm.controls['password']" required></mui-input>
+    </mui-form-item>
+    <mui-form-item label="Confirm Password">
+      <mui-input type="password" ngDefaultControl [muiEqualPassword]="userForm.controls['password'].value" required></mui-input>
+    </mui-form-item>
+    <mui-form-item>
+      <button muiBtn="primary" [disabled]="userForm.invalid">Confirm</button>
+      <button muiBtn="primary" type="button" (click)="toggleUserFormDisable()">Toggle Disable</button>
+    </mui-form-item>
+  </form>
+</section>
+
+<h3>Custom Error Messages</h3>
+<section>
+  <form muiForm>
+    <mui-form-item label="Name">
+      <mui-input name="name" ngModel required [errorMsgs]="{'required': '请输入名称'}"></mui-input>
+    </mui-form-item>
+  </form>
+</section>
+
+<h3>Vertical Align form item</h3>
+<form muiForm itemAlign="vertical">
+  <mui-form-item label="Name" itemAlign="vertical">
+    <mui-input name="name" ngModel required></mui-input>
+  </mui-form-item>
+  <mui-form-item label="Password">
+    <mui-input name="password" type="password" ngModel required></mui-input>
+  </mui-form-item>
+</form>

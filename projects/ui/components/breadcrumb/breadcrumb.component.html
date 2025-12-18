@@ -1,0 +1,10 @@
+<svg *ngIf="icon" muiIcon="{{icon}}" size="sm" color="default"></svg>
+<img *ngIf="img" muiImg="{{img}}"/>
+<div *ngFor="let crumb of breadcrumbs" class="crumb">
+  <a *ngIf="crumb.routerLink" [routerLink]="crumb.routerLink">
+    {{ crumb.name }}
+  </a>
+  <span *ngIf="!crumb.routerLink">
+    {{ crumb.name }}
+  </span>
+</div>

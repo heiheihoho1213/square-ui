@@ -1,0 +1,14 @@
+<textarea
+  placeholder="{{parsedPlaceholder | translate}}"
+  [(ngModel)]="value"
+  [ngClass]="{invalid: (invalid | async)}"
+  [disabled]="disabled"
+  [rows]="rows"
+  [value]="value"
+></textarea>
+<mui-form-error
+  *ngIf="model.touched && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</mui-form-error>

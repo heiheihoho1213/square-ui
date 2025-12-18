@@ -1,0 +1,51 @@
+<h2>Table</h2>
+
+<h3>Table with filter</h3>
+<section>
+  {{tableData | json}}
+  {{tableFilter.filter | json}}
+  <mui-table-container [muiTableFlex]="flex">
+    <mui-table-head [(data)]="tableData" [muiTableSelect]>
+      <div>ID</div>
+      <div>Name</div>
+      <div>Type</div>
+      <div>Description</div>
+      <div>Operation</div>
+    </mui-table-head>
+    <mui-table-filter #tableFilter="muiTableFilter" [(data)]="tableData">
+      <div></div>
+      <mui-table-filter-input
+        [filter]="tableFilter"
+        filterKey="name"
+        placeholder="name"
+      ></mui-table-filter-input>
+      <div>
+        <mui-multi-select placeholder="type">
+          <mui-deselect></mui-deselect>
+          <mui-multi-select-item *ngFor="let type of filter.types" [value]="type" [label]="type">
+            {{type}}
+          </mui-multi-select-item>
+        </mui-multi-select>
+      </div>
+      <mui-table-filter-select
+        [data]="tableData"
+        [filter]="tableFilter"
+        filterKey="type"
+      ></mui-table-filter-select>
+      <div></div>
+    </mui-table-filter>
+    <mui-table-row
+      *ngFor="let datum of tableData | muiTableFilter"
+      [(selected)]="datum.selected"
+      [muiTableSelect]
+    >
+      <div>{{datum.id}}</div>
+      <div>{{datum.name}}</div>
+      <div>{{datum.type}}</div>
+      <div>{{datum.desc}}</div>
+      <div>
+        <mui-gallery-table-operation [record]="datum" (onPlay)="onPlay(datum)"></mui-gallery-table-operation>
+      </div>
+    </mui-table-row>
+  </mui-table-container>
+</section>

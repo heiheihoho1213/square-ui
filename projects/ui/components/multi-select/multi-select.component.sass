@@ -1,0 +1,105 @@
+@import '../../styles/util.sass'
+
+$multi-select-bg: #dddddd
+
+\:host ::deep
+  position: relative
+  display: inline-block
+  flex: 1
+  min-width: 100px
+
+  .mui-multi-select
+    &-head
+      @include input-radius-box()
+      min-height: 32px
+      padding-left: .3rem
+      padding-right: .3rem
+
+      > svg
+        position: absolute
+        top: 0
+        bottom: 0
+        margin: auto 0
+        right: 6px
+        fill: #B4BBC2
+
+    &-label
+      width: 92%
+      @include text-ellipsis
+
+      span:not(:last-child)
+        margin-right: 4px
+
+      span::after
+          content: ','
+
+      span:last-child::after
+          content: ''
+
+    &-placeholder
+      @include text-ellipsis
+      margin-right: 1rem
+      color: $input-placeholder-color
+      font-size: .875rem
+
+    &-options
+      @include input-radius-box()
+      @include text-ellipsis
+      position: absolute
+      left: 0
+      right: 0
+      max-height: 250px
+      margin-top: 2px
+      padding: 0
+      overflow-x: hidden
+      overflow-y: auto
+      z-index: 2
+      background: white
+
+      .mui-multi-select-item
+        display: block
+        padding: 0 .3rem
+        cursor: pointer
+        transition: background-color .2s
+        font-size: $font-sm
+
+        .input-checkbox
+          display: flex
+
+          > span
+            @include text-ellipsis()
+
+            svg
+              vertical-align: -4px
+
+        &:first-child
+          border-top-left-radius: .25rem
+          border-top-right-radius: .25rem
+
+        &:last-child
+          border-bottom-left-radius: .25rem
+          border-bottom-right-radius: .25rem
+
+        &:hover
+            cursor: pointer
+        a
+          text-decoration: none
+
+    &-no-options
+      @include input-radius-box()
+      position: absolute
+      z-index: 1
+      left: 0
+      right: 0
+      padding: 0
+      font-size: $font-sm
+      line-height: 2rem
+      text-align: center
+      user-select: none
+
+@keyframes mui-multi-select-cross-appear
+  0%
+    background: $multi-select-bg
+
+  100%
+    background: #275c8a

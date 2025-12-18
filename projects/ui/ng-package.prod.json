@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../publish",
+  "whitelistedNonPeerDependencies": ["lodash-es"],
+  "lib": {
+    "entryFile": "index.ts"
+  }
+}
